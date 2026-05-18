@@ -1,0 +1,12 @@
+{
+  "name": "google-chrome-skill-excel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ./server/local-server.mjs",
+    "start": "node ./server/local-server.mjs",
+    "check": "node --check ./preview/app.js && node --check ./server/local-server.mjs && node --check ./api/index.mjs"
+  }
+}
+

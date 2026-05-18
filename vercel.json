@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.mjs": {
+      "runtime": "nodejs20.x"
+    }
+  },
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.mjs"
+    },
+    {
+      "src": "/styles.css",
+      "dest": "/preview/styles.css"
+    },
+    {
+      "src": "/app.js",
+      "dest": "/preview/app.js"
+    },
+    {
+      "src": "/seed-records.js",
+      "dest": "/preview/seed-records.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/preview/index.html"
+    }
+  ]
+}
+
