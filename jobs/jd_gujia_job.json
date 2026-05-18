@@ -1,0 +1,29 @@
+{
+  "platform": "京东",
+  "base_url": "https://www.jd.com/",
+  "keywords": [
+    "顾家"
+  ],
+  "pages_per_keyword": 2,
+  "open_detail_pages": true,
+  "required_fields": [
+    "product_title",
+    "brand",
+    "shop_name",
+    "price",
+    "main_image_url",
+    "material",
+    "color",
+    "size",
+    "function",
+    "first_seen_at",
+    "last_updated_at"
+  ],
+  "normalization_rules": {
+    "blank_if_missing": true,
+    "preserve_text_when_uncertain": true
+  },
+  "output_dir": "C:\\Users\\1427857\\Documents\\Codex\\2026-05-14\\google-chrome-skill-excel\\output",
+  "output_file_prefix": "jd_gujia_page2"
+}
+

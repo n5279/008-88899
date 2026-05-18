@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>敏华AI竞品增强看板v1.0</title>
+  <link rel="stylesheet" href="./styles.css?v=20260518d" />
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <article class="hero-card">
+        <div class="eyebrow">COMPETITOR RESEARCH SYSTEM</div>
+        <h1>敏华AI竞品增强看板v1.0</h1>
+        <p class="subcopy">针对特定平台与品牌采集相关商品资料并集中整理。</p>
+        <div class="hero-meta" id="heroMeta"></div>
+      </article>
+      <aside class="hero-card stats-grid" id="statGrid"></aside>
+    </section>
+
+    <section class="layout">
+      <aside class="panel filters">
+        <h2 class="panel-title">筛选条件</h2>
+        <p class="panel-subtitle">先定义采集任务，再决定是直接采集目标网页，还是通过正式任务队列执行。</p>
+
+        <div class="field">
+          <label for="targetUrlInput">采集目标网址</label>
+          <input id="targetUrlInput" type="url" placeholder="粘贴要采集的商品页、搜索页或类目页网址" />
+        </div>
+
+        <div class="field">
+          <label for="executionModeInput">执行模式</label>
+          <select id="executionModeInput">
+            <option value="chrome">Chrome 已登录网页优先</option>
+            <option value="html">本地页面直连</option>
+          </select>
+        </div>
+
+        <div class="target-box">
+          <div class="target-box-title">主图回填对象</div>
+          <div class="field" style="margin-bottom:0">
+            <input id="productPageUrlInput" type="url" placeholder="输入商品页网址后，定向定位到对应商品并作为主图回填对象" />
+          </div>
+          <div class="target-box-actions">
+            <button class="button" id="locateProductUrl" type="button">定位商品并回填主图</button>
+            <button class="button secondary" id="clearProductTarget" type="button">清空回填对象</button>
+          </div>
+          <div class="target-status" id="productTargetStatus"></div>
+        </div>
+
+        <div class="field">
+          <label for="platformInput">平台</label>
+          <input id="platformInput" type="text" placeholder="例如：京东 / 淘宝 / 1688" />
+        </div>
+
+        <div class="field">
+          <label for="keywordInput">关键词</label>
+          <input id="keywordInput" type="text" placeholder="例如：顾家 / 露营灯 / 书桌" />
+        </div>
+
+        <div class="field">
+          <label for="secondaryKeywordInput">副关键词</label>
+          <input id="secondaryKeywordInput" type="text" placeholder="例如：沙发 / 真皮 / 小户型" />
+        </div>
+
+        <div class="field">
+          <label for="scopeInput">抓取范围</label>
+          <input id="scopeInput" type="text" placeholder="例如：前 2 页 / 前 50 条 / 沙发类目" />
+        </div>
+
+        <div class="field">
+          <label for="limitInput">单次采集数量</label>
+          <input id="limitInput" type="number" min="1" step="1" placeholder="例如：50" />
+        </div>
+
+        <div class="field">
+          <label for="keywordSearch">结果内搜索</label>
+          <input id="keywordSearch" type="text" placeholder="搜索标题、材质、颜色、功能或备注" />
+        </div>
+
+        <div class="field">
+          <label for="pageFilter">页码</label>
+          <select id="pageFilter">
+            <option value="all">全部页码</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="storeFilter">店铺</label>
+          <select id="storeFilter">
+            <option value="all">全部店铺</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="priceFilter">价格状态</label>
+          <select id="priceFilter">
+            <option value="all">全部</option>
+            <option value="priced">仅看已补价格</option>
+            <option value="missing">仅看价格空白</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>快捷视图</label>
+          <div class="quick-tags" id="quickTags"></div>
+        </div>
+
+        <div class="legend" id="legend"></div>
+        <p class="hint">Chrome 模式会先生成正式采集任务；本地页面直连模式会直接请求目标网址并返回采集结果。</p>
+
+        <div class="actions">
+          <button class="button" id="startSearch" type="button">开始搜索</button>
+          <button class="button secondary" id="applyConfig" type="button">应用设定</button>
+          <button class="button" id="exportCsv" type="button">导出当前筛选 CSV</button>
+          <button class="button secondary" id="resetFilters" type="button">重置筛选</button>
+        </div>
+
+        <div class="actions import-actions" style="margin-top:10px">
+          <button class="button secondary" id="importExternalData" type="button">导入外部资料补充</button>
+          <button class="button secondary" id="clearExternalImportedDataTop" type="button">清除外部资料补充</button>
+        </div>
+
+        <input id="externalDataFile" type="file" accept=".json,.csv" hidden />
+        <div class="import-dropzone" id="importDropzone" tabindex="0" role="button" aria-label="拖拽导入外部资料">
+          <div class="import-dropzone-title">拖拽导入外部资料</div>
+          <div class="import-dropzone-copy">将 JSON 或 CSV 文件拖到这里，也支持点击此区域作为兜底。</div>
+        </div>
+
+        <div class="hint" id="externalImportStatus">支持导入 JSON 或 CSV。导入资料会用于补充现有采集结果，并以明显标识区分。</div>
+        <div class="notes" id="runStatus" style="margin-top:14px"></div>
+      </aside>
+
+      <main class="section">
+        <section class="banner">
+          <article class="banner-card">
+            <h2>增强抓取进度</h2>
+            <p>汇总当前采集模式、目标状态和补抓优先级。</p>
+            <div class="banner-meta" id="pipelineMeta"></div>
+          </article>
+          <article class="panel health-grid" id="healthGrid"></article>
+        </section>
+
+        <section class="mini-grid">
+          <article class="panel list-panel">
+            <h2 class="panel-title">店铺分布</h2>
+            <p class="panel-subtitle">先看货源集中在哪些店铺，再决定是追单品还是追店铺策略。</p>
+            <ul id="storeList"></ul>
+          </article>
+
+          <article class="panel">
+            <h2 class="panel-title">字段完整度</h2>
+            <p class="panel-subtitle">快速看哪些字段已经够用，哪些字段还需要继续补抓。</p>
+            <div class="bar-row" id="completenessBars"></div>
+          </article>
+
+          <article class="panel list-panel">
+            <h2 class="panel-title">材质 / 颜色洞察</h2>
+            <p class="panel-subtitle">提炼当前结果里最明显的规格线索，便于竞品聚类。</p>
+            <ul id="insightList"></ul>
+          </article>
+        </section>
+
+        <section class="detail-grid">
+          <article class="panel">
+            <h2 class="panel-title">单品深度查看</h2>
+            <p class="panel-subtitle">集中查看主图、规格、来源说明和后续补抓入口。</p>
+            <div id="detailInspector"></div>
+          </article>
+
+          <article class="panel">
+            <h2 class="panel-title">待补抓取队列</h2>
+            <p class="panel-subtitle">优先级越高，越应该先补价格和主图。</p>
+            <div class="queue-list" id="backlogList"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2 class="panel-title">商品卡片</h2>
+              <p>卡片保留最关键的信息，来源说明折叠展示。</p>
+            </div>
+            <div class="compact-count" id="cardCount"></div>
+          </div>
+          <div class="cards" id="cards"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2 class="panel-title">商品明细表</h2>
+              <p>适合横向比对关键字段，并配合筛选条件快速导出。</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button class="button secondary" id="resetProductTable" type="button">重置产品明细表</button>
+              <button class="button secondary" id="clearExternalImportedData" type="button">清除外部资料补充</button>
+              <div class="compact-count" id="tableCount"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>商品名称</th>
+                  <th>品牌</th>
+                  <th>店铺</th>
+                  <th>当前价格</th>
+                  <th>优惠后价格</th>
+                  <th>优惠前价格</th>
+                  <th>价格来源</th>
+                  <th>主图状态</th>
+                  <th>材质</th>
+                  <th>颜色</th>
+                  <th>尺寸</th>
+                  <th>功能</th>
+                  <th>页码</th>
+                  <th>页内排名</th>
+                  <th>补强状态</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js?v=20260518d"></script>
+</body>
+</html>

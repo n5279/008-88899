@@ -1,0 +1,45 @@
+[
+  {
+    "platform": "1688",
+    "keyword": "portable blender",
+    "product_title": "Portable Blender USB Rechargeable Mini Juicer Cup",
+    "brand": "OEM",
+    "price": "29.90",
+    "original_price": "39.90",
+    "currency": "CNY",
+    "sales_text": "已售 2381",
+    "rating": "",
+    "review_count": "",
+    "shop_name": "深圳某某小家电厂",
+    "shop_url": "https://example.com/shop/123",
+    "product_url": "https://example.com/product/abc",
+    "main_image_url": "https://example.com/images/abc.jpg",
+    "page_number": "1",
+    "rank_on_page": "1",
+    "search_result_url": "https://example.com/search?q=portable+blender",
+    "scraped_at": "2026-05-14T16:30:00+08:00",
+    "notes": "result-card only"
+  },
+  {
+    "platform": "1688",
+    "keyword": "usb juicer cup",
+    "product_title": "Mini Smoothie Maker Travel Bottle Blender",
+    "brand": "Generic",
+    "price": "33.50",
+    "original_price": "",
+    "currency": "CNY",
+    "sales_text": "成交 926",
+    "rating": "",
+    "review_count": "",
+    "shop_name": "义乌某某贸易商行",
+    "shop_url": "https://example.com/shop/456",
+    "product_url": "https://example.com/product/def",
+    "main_image_url": "https://example.com/images/def.jpg",
+    "page_number": "1",
+    "rank_on_page": "2",
+    "search_result_url": "https://example.com/search?q=usb+juicer+cup",
+    "scraped_at": "2026-05-14T16:31:00+08:00",
+    "notes": "opened detail page for extra price context"
+  }
+]
+
